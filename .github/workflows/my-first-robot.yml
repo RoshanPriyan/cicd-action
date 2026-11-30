@@ -1,0 +1,10 @@
+name: My First Robot
+
+on: [push]
+
+jobs:
+  check-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say Hello
+        run: echo "My CI/CD robot is alive!"
