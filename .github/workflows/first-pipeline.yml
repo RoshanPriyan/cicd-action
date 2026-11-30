@@ -1,16 +1,21 @@
-name: Step 2 - My First CI Robot
+name: Step 3 - Python Automated Tests
 
 on: [push]
 
 jobs:
-  first-check:
+  run-python-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Download my code
+      - name: 1. Download my code
         uses: actions/checkout@v4
 
-      - name: Check files in repo
-        run: ls -la
+      - name: 2. Install Python on the cloud machine
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Print success message
-        run: echo "CI pipeline worked! Ready for real code."
+      - name: 3. Install pytest
+        run: pip install pytest
+
+      - name: 4. Run my automated tests
+        run: pytest
