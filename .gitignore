@@ -1,0 +1,19 @@
+# Virtual environments (never push heavy local packages)
+.venv/
+
+# Python cache files (auto-generated junk)
+__pycache__/
+*.py[cod]
+
+# Testing & Linting caches
+.pytest_cache/
+.ruff_cache/
+
+# Secret passwords & API keys (CRITICAL for security)
+.env
+
+# Editor & OS junk files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,21 +1,24 @@
-name: Step 3 - Python Automated Tests
+name: FastAPI CI Pipeline
 
-on: [push]
+on: [push, pull_request]
 
 jobs:
-  run-python-tests:
+  test-fastapi:
     runs-on: ubuntu-latest
     steps:
       - name: 1. Download my code
         uses: actions/checkout@v7
 
-      - name: 2. Install Python on the cloud machine
+      - name: 2. Install Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
-      - name: 3. Install pytest
-        run: pip install pytest
+      - name: 3. Install dependencies
+        run: pip install -r requirements.txt
 
-      - name: 4. Run my automated tests
+      - name: 4. Check code quality (Linting)
+        run: ruff check .
+
+      - name: 5. Run API tests
         run: pytest
