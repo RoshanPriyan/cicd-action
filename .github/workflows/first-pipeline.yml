@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 1. Download my code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 2. Install Python on the cloud machine
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
