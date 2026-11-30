@@ -1,0 +1,16 @@
+name: Step 2 - My First CI Robot
+
+on: [push]
+
+jobs:
+  first-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download my code
+        uses: actions/checkout@v4
+
+      - name: Check files in repo
+        run: ls -la
+
+      - name: Print success message
+        run: echo "CI pipeline worked! Ready for real code."
