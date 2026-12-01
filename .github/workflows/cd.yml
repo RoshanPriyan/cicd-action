@@ -1,14 +1,11 @@
-name: FastAPI CI Pipeline
+name: CD - Deploy to Render
 
 on:
   push:
-    branches: ['**']    # Runs CI on EVERY branch push so developer gets instant feedback!
-  pull_request:
-    branches: [main]    # Runs required status check before manager can merge to main
+    branches: [main]
 
 jobs:
-  # JOB 1: Continuous Integration (Runs on every branch push & PR)
-  test-fastapi:
+  test-before-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: 1. Download my code
@@ -28,11 +25,8 @@ jobs:
           TAX_PERCENT: ${{ secrets.TAX_PERCENT }}
         run: pytest
 
-
-  # JOB 2: Continuous Deployment (Runs ONLY when merged into main AND tests pass)
   deploy-to-render:
-    needs: test-fastapi
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: test-before-deploy
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Render Deployment

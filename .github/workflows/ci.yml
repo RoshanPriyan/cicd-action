@@ -1,0 +1,29 @@
+name: CI - Test FastAPI
+
+on:
+  push:
+    branches: ['**']
+    branches-ignore: [main]   # Avoids duplicate run when PR merges to main (cd.yml handles main)
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-fastapi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Download my code
+        uses: actions/checkout@v7
+
+      - name: 2. Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: 3. Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: 4. Run API tests
+        env:
+          APP_API_KEY: ${{ secrets.APP_API_KEY }}
+          TAX_PERCENT: ${{ secrets.TAX_PERCENT }}
+        run: pytest
