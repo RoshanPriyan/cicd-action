@@ -13,7 +13,7 @@ app = FastAPI()
 
 @app.get('/health')
 def app_health():
-    return success_response(status.HTTP_200_OK, "Health fine")
+    return success_response(status.HTTP_200_OK, "Health fine 'both CICD work'")
 
 user_data = [{'id': 1, "username": "user-a"}, {'id': 2, "username": "user-b"}]
 
