@@ -1,6 +1,13 @@
+import os
+
 from fastapi import FastAPI, status
+from dotenv import load_dotenv
 
 from utils import success_response
+
+
+load_dotenv()
+
 
 app = FastAPI()
 
@@ -26,3 +33,11 @@ def get_user_detail(id: int):
         "status_code": status.HTTP_404_NOT_FOUND,
         "details": "User not found"
         }
+
+
+@app.get('/secret-data')
+def get_secret_data():
+    api_key = os.getenv("APP_API_KEY")
+    if not api_key:
+        return {"status_code": 500, "details": "API key missing!"}
+    return success_response(status.HTTP_200_OK, "Secret loaded safely", {"key_length": len(api_key)})
