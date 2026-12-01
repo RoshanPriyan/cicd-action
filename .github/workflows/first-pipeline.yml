@@ -1,8 +1,13 @@
 name: FastAPI CI Pipeline
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
+  # JOB 1: Continuous Integration (Runs on every PR and push)
   test-fastapi:
     runs-on: ubuntu-latest
     steps:
@@ -22,3 +27,13 @@ jobs:
           APP_API_KEY: ${{ secrets.APP_API_KEY }}
           TAX_PERCENT: ${{ secrets.TAX_PERCENT }}
         run: pytest
+
+        
+  # JOB 2: Continuous Deployment (Runs ONLY on main AFTER tests pass)
+  deploy-to-render:
+    needs: test-fastapi
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deployment
+        run: curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
