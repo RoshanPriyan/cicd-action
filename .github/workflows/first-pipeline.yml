@@ -20,4 +20,5 @@ jobs:
       - name: 4. Run API tests
         env:
           APP_API_KEY: ${{ secrets.APP_API_KEY }}
+          TAX_PERCENT: ${{ secrets.TAX_PERCENT }}
         run: pytest

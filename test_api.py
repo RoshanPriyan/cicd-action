@@ -27,3 +27,14 @@ def test_secret_data():
     response = client.get("/secret-data")
     assert response.status_code == 200
     assert response.json()["status_code"] == 200
+
+
+def test_get_total_order():
+    response = client.get("/order-total?amount=100")
+    assert response.status_code == 200
+    assert response.json()["status_code"] == 200
+
+
+def test_get_invalid_total_order():
+    response = client.get("/order-total?amount=0")
+    assert response.json()["status_code"] == 400
