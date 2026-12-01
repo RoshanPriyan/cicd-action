@@ -21,4 +21,6 @@ jobs:
         run: ruff check .
 
       - name: 5. Run API tests
+        env:
+          APP_API_KEY: ${{ secrets.APP_API_KEY }}
         run: pytest
