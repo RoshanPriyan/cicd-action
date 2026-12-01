@@ -2,8 +2,7 @@ name: CI - Test FastAPI
 
 on:
   push:
-    branches: ['**']
-    branches-ignore: [main]   # Avoids duplicate run when PR merges to main (cd.yml handles main)
+    branches-ignore: [main]   # Runs on every branch push EXCEPT main
   pull_request:
     branches: [main]
 
