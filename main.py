@@ -21,3 +21,8 @@ def get_user_detail(id: int):
     for data in user_data:
         if data.get("id") == id:
             return success_response(status.HTTP_200_OK, "User data fetch successfully", data)
+
+    return {
+        "status_code": status.HTTP_404_NOT_FOUND,
+        "details": "User not found"
+        }

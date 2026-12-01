@@ -16,3 +16,8 @@ def test_get_valid_user():
 def test_get_invalid_user():
     response = client.get("/user?id=0")
     assert response.json()["status_code"] == 400
+
+
+def test_get_user_not_found():
+    response = client.get("/user?id=5")
+    assert response.json()["status_code"] == 404
