@@ -2,9 +2,12 @@ name: CI - Test FastAPI
 
 on:
   push:
-    branches-ignore: [main]   # Runs on every branch push EXCEPT main
+    branches:
+      - main 
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   test-fastapi:
